@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2905B642-7100-48F6-8805-668D22A9A25D}|ShopApplication\\ShopApplication.csproj|c:\\users\\shargiyaag\\desktop\\shopapplication\\shopapplication\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2905B642-7100-48F6-8805-668D22A9A25D}|ShopApplication\\ShopApplication.csproj|solutionrelative:shopapplication\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\ShopApplication\\Program.cs",
+              "RelativeDocumentMoniker": "ShopApplication\\Program.cs",
+              "ToolTip": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\ShopApplication\\Program.cs",
+              "RelativeToolTip": "ShopApplication\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T05:51:18.65Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
