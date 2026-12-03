@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.8.12023.21 stable
+VisualStudioVersion = 18.8.12023.21
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopApplication", "ShopApplication\ShopApplication.csproj", "{2905B642-7100-48F6-8805-668D22A9A25D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{3D007814-0555-4371-A540-15D9DD74C99A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Repository", "Repository\Repository.csproj", "{B38413BA-F7F4-4740-B25A-9FCD5054819B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{3D007814-0555-4371-A540-15D9DD74C99A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3D007814-0555-4371-A540-15D9DD74C99A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3D007814-0555-4371-A540-15D9DD74C99A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B38413BA-F7F4-4740-B25A-9FCD5054819B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B38413BA-F7F4-4740-B25A-9FCD5054819B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B38413BA-F7F4-4740-B25A-9FCD5054819B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B38413BA-F7F4-4740-B25A-9FCD5054819B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
