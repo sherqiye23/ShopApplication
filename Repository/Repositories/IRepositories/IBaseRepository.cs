@@ -1,6 +1,6 @@
 ﻿using Domain.Models;
 
-namespace Repository.Repositories
+namespace Repository.Repositories.IRepositories
 {
     public interface IBaseRepository<T> where T : BaseEntity
     {
@@ -9,5 +9,6 @@ namespace Repository.Repositories
         void Delete(int Id);
         T GetById(int Id);
         List<T> GetAll();
+        List<T> SearchByName(string name);
     }
 }
