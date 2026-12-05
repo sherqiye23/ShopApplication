@@ -6,7 +6,7 @@ namespace Repository.Repositories.IRepositories
     {
         void Create(T entity);
         void Update(T entity);
-        void Delete(int Id);
+        void Delete(T entity);
         T GetById(int Id);
         List<T> GetAll();
         List<T> SearchByName(string name);

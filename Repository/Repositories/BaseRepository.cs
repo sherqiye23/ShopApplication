@@ -22,9 +22,9 @@ namespace Repository.Repositories
             count++;
         }
 
-        public void Delete(int Id)
+        public void Delete(T entity)
         {
-            var data = _context._list.FirstOrDefault(x => x.Id == Id);
+            var data = _context._list.FirstOrDefault(x => x.Id == entity.Id);
             if (data == null)
             {
                 throw new NullReferenceException();
