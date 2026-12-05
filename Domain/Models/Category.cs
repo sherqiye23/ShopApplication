@@ -2,6 +2,6 @@
 {
     public sealed class Category : BaseEntity
     {
-        public List<Product> Products { get; set; }
+        public List<Product> Products { get; set; } = new();
     }
 }

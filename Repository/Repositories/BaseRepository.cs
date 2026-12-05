@@ -1,11 +1,12 @@
 ﻿using Domain.Models;
 using Repository.Data;
+using Repository.Repositories.IRepositories;
 
 namespace Repository.Repositories
 {
     public class BaseRepository<T> : IBaseRepository<T> where T : BaseEntity
     {
-        private readonly AppDbContext<T> _context;
+        private protected readonly AppDbContext<T> _context;
         public int count = 1;
 
         public BaseRepository()
@@ -23,7 +24,11 @@ namespace Repository.Repositories
 
         public void Delete(int Id)
         {
-            var data = _context._list.FirstOrDefault(data => data.Id == Id);
+            var data = _context._list.FirstOrDefault(x => x.Id == Id);
+            if (data == null)
+            {
+                throw new NullReferenceException();
+            }
             _context._list.Remove(data);
         }
 
@@ -34,13 +39,27 @@ namespace Repository.Repositories
 
         public T GetById(int Id)
         {
-            var data = _context._list.FirstOrDefault(data => data.Id == Id);
+            var data = _context._list.FirstOrDefault(x => x.Id == Id);
+            if (data == null)
+            {
+                throw new NullReferenceException();
+            }
             return data;
         }
 
-        public void Update(T entity)
+        public List<T> SearchByName(string name)
         {
-            throw new NotImplementedException();
+            return _context._list.Where(x => x.Name.ToLower().Trim().Contains(name.ToLower().Trim())).ToList();
+        }
+
+        public virtual void Update(T entity)
+        {
+            var data = _context._list.FirstOrDefault(x => x.Id == entity.Id);
+            if (data.Name == null)
+            {
+                throw new NullReferenceException();
+            }
+            data.Name = entity.Name;
         }
     }
 }
