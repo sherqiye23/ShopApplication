@@ -182,21 +182,22 @@ namespace ShopApplication.Controllers
         {
             while (true)
             {
-                Console.Write("Enter category name (type exit for quit): ");
-                string? categoryName = Console.ReadLine()?.Trim();
+                Console.Write("Enter category id (type exit for quit): ");
+                string? categoryId = Console.ReadLine()?.Trim();
 
-                if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                if (categoryId is null || string.Equals(categoryId, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                if (!int.TryParse(categoryId, out int id) || id <= 0)
+                {
+                    Console.WriteLine("Enter correct id number.");
+                    continue;
+                }
 
                 bool deleted = false;
-                var category = _categoryService.SearchByName(categoryName)
-                        .FirstOrDefault(item => string.Equals(
-                            item.Name?.Trim(),
-                            categoryName,
-                            StringComparison.OrdinalIgnoreCase));
+                var category = _categoryService.GetById(id);
 
                 if (category is null)
                 {
-                    Console.WriteLine("Category not found. Please try again.");
+                    Console.WriteLine("Category not found.");
                     continue;
                 }
                 if (category.Products.Count > 0)
