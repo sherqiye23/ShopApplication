@@ -6,8 +6,8 @@
         GetByIdProduct,
         CreateProduct,
         UpdateProduct,
-        DeleteProduct,
-        SortProduct,
-        SearchProduct
+        DeleteByIdProduct,
+        SortProductByPrice,
+        SearchProductByName
     }
 }

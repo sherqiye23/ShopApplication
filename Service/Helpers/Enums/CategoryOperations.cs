@@ -6,9 +6,9 @@
         GetByIdCategory,
         CreateCategory,
         UpdateCategory,
-        DeleteCategory,
-        SortCategory,
-        SearchCategory,
+        DeleteByIdCategory,
+        SortCategoryByName,
+        SearchCategoryByName,
         FilterProductsByCategoryName
     }
 }

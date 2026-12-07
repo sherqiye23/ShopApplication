@@ -22,9 +22,9 @@ public static class MainMenu
                     CategoryMenu.Run(categoryController);
                     break;
 
-                //case (int)SelectOperations.GoToWithProducts:
-                //    ProductMenu.Run(productController);
-                //    break;
+                case (int)SelectOperations.GoToWithProducts:
+                    ProductMenu.Run(productController);
+                    break;
 
                 case 3:
                 case null:

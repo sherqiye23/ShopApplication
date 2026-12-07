@@ -24,13 +24,13 @@ namespace ShopApplication.Menus
                     case (int)CategoryOperations.UpdateCategory:
                         categoryController.UpdateCategory();
                         break;
-                    case (int)CategoryOperations.DeleteCategory:
+                    case (int)CategoryOperations.DeleteByIdCategory:
                         categoryController.DeleteCategory();
                         break;
-                    case (int)CategoryOperations.SortCategory:
+                    case (int)CategoryOperations.SortCategoryByName:
                         categoryController.SortCategoriesByName();
                         break;
-                    case (int)CategoryOperations.SearchCategory:
+                    case (int)CategoryOperations.SearchCategoryByName:
                         categoryController.SearchCategoriesByName();
                         break;
                     case (int)CategoryOperations.FilterProductsByCategoryName:
