@@ -40,10 +40,6 @@ namespace Repository.Repositories
         public T GetById(int Id)
         {
             var data = _context._list.FirstOrDefault(x => x.Id == Id);
-            if (data == null)
-            {
-                throw new NullReferenceException();
-            }
             return data;
         }
 
