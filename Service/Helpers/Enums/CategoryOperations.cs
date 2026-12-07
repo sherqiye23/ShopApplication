@@ -8,6 +8,7 @@
         UpdateCategory,
         DeleteCategory,
         SortCategory,
-        SearchCategory
+        SearchCategory,
+        FilterProductsByCategoryName
     }
 }
