@@ -23,6 +23,9 @@ namespace Service.Services
             if (string.IsNullOrWhiteSpace(product.Name))
                 throw new ArgumentException("Product name not must be null.");
 
+            if (NameExists(product.Name))
+                throw new ArgumentException("Product name already exists.");
+
             if (product.Count < 0 || product.Price < 0)
                 throw new ArgumentException("Count and Price not must be negative.");
 
@@ -37,6 +40,7 @@ namespace Service.Services
             product.Category = category;
 
             _productRepository.Create(product);
+            category.Products.Add(product);
         }
 
         public void Update(int? productId, Product product)
@@ -51,6 +55,9 @@ namespace Service.Services
 
             if (string.IsNullOrWhiteSpace(product.Name))
                 throw new ArgumentException("Product name not must be null.");
+
+            if (NameExists(product.Name, data.Id))
+                throw new ArgumentException("Product name already exists.");
 
             if (product.Count < 0 || product.Price < 0)
                 throw new ArgumentException("Count and Price not must be negative.");
@@ -104,7 +111,7 @@ namespace Service.Services
 
         public List<Product> SearchByName(string name)
         {
-            if (string.IsNullOrWhiteSpace(name)) GetAll();
+            if (string.IsNullOrWhiteSpace(name)) return GetAll();
 
             return _productRepository.SearchByName(name);
         }
@@ -112,6 +119,13 @@ namespace Service.Services
         public List<Product> SortProductsByPrice()
         {
             return _productRepository.SortProductsByPrice();
+        }
+        // 
+        public bool NameExists(string name, int? excludedId = null)
+        {
+            var trimmedName = name.Trim();
+            return _productRepository.GetAll().Any(product => product.Id != excludedId &&
+                string.Equals(product.Name?.Trim(), trimmedName, StringComparison.OrdinalIgnoreCase));
         }
     }
 }

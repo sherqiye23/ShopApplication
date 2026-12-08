@@ -2,12 +2,13 @@
 using Service.Helpers.Extension;
 using Service.Services;
 using Service.Services.IServices;
+using System.Text.RegularExpressions;
 
 namespace ShopApplication.Controllers
 {
     public class ProductController : ConsoleOperation
     {
-        private readonly IProductService _productService;
+        private readonly ProductService _productService;
         private readonly ICategoryService _categoryService;
 
         public ProductController()
@@ -78,6 +79,18 @@ namespace ShopApplication.Controllers
                 string? name = Console.ReadLine()?.Trim();
 
                 if (name is null || string.Equals(name, "exit", StringComparison.OrdinalIgnoreCase)) return;
+
+                if (Regex.IsMatch(name, @"\d"))
+                {
+                    Console.WriteLine("Product name cannot contain digits.");
+                    continue;
+                }
+
+                if (_productService.NameExists(name))
+                {
+                    Console.WriteLine("Product name already exists.");
+                    continue;
+                }
 
                 int count;
 
@@ -217,12 +230,25 @@ namespace ShopApplication.Controllers
                     Console.Write($"Enter new product name (Enter keeps {selectedProduct.Name}, exit for quit): ");
                     newName = Console.ReadLine()?.Trim();
 
-                    if (string.Equals(newName, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                    if (newName is null || string.Equals(newName, "exit", StringComparison.OrdinalIgnoreCase)) return;
                     if (string.IsNullOrWhiteSpace(newName))
                     {
                         newName = selectedProduct.Name;
-                        break;
                     }
+
+                    if (Regex.IsMatch(newName, @"\d"))
+                    {
+                        Console.WriteLine("Product name cannot contain digits.");
+                        continue;
+                    }
+
+                    if (_productService.NameExists(newName, id))
+                    {
+                        Console.WriteLine("Product name already exists.");
+                        continue;
+                    }
+
+                    break;
                 }
 
                 int newCount;
@@ -293,14 +319,13 @@ namespace ShopApplication.Controllers
                     Console.Write($"Enter category name (Enter keeps {selectedProduct.Category.Name}, exit for quit): ");
                     string? categoryName = Console.ReadLine()?.Trim();
 
-                    if (string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase))
+                    if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase))
                     {
                         return;
                     }
                     if (string.IsNullOrWhiteSpace(categoryName))
                     {
                         categoryName = selectedProduct.Category.Name;
-                        break;
                     }
 
                     bool updated = false;
@@ -378,20 +403,11 @@ namespace ShopApplication.Controllers
                 }
 
                 bool deleted = false;
-                var product = _productService.GetById(id);
-                if (product is null)
-                {
-                    throw new InvalidOperationException("Product not found.");
-                }
-
-                int categoryId = product.Category.Id;
-                var category = _categoryService.GetById(categoryId) ?? product.Category;
-
-                category.Products.RemoveAll(item => item.Id == id);
-
                 ExecuteWithErrorHandling(() =>
                 {
+                    var product = _productService.GetById(id);
                     _productService.Delete(id);
+                    product.Category.Products.RemoveAll(item => item.Id == id);
                     deleted = true;
                 });
 
@@ -410,7 +426,7 @@ namespace ShopApplication.Controllers
                 Console.Write("Enter product name (type exit for quit): ");
                 string? name = Console.ReadLine()?.Trim();
 
-                if(string.Equals(name, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                if (name is null || string.Equals(name, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                 bool found = false;
 

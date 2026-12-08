@@ -16,6 +16,7 @@ namespace Service.Services
         public void Create(Category category)
         {
             _categoryRepository.Create(category);
+            EnsureUniqueName(category.Name);
         }
 
         public void Delete(int? categoryId)
@@ -29,6 +30,11 @@ namespace Service.Services
             {
                 throw new NotFoundException($"CategoryId:{categoryId} is not found");
             }
+            if (data.Products.Count > 0)
+            {
+                throw new InvalidOperationException("Category has products and cannot be deleted.");
+            }
+
             _categoryRepository.Delete(data);
         }
 
@@ -82,8 +88,20 @@ namespace Service.Services
             {
                 throw new NotFoundException($"CategoryId:{categoryId} is not found");
             }
+            EnsureUniqueName(category.Name, data.Id);
             data.Name = category.Name;
             _categoryRepository.Update(data);
+        }
+
+        //
+        private void EnsureUniqueName(string name, int? excludedId = null)
+        {
+            var trimmedName = name?.Trim();
+            if (_categoryRepository.GetAll().Any(category => category.Id != excludedId &&
+                string.Equals(category.Name?.Trim(), trimmedName, StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new ArgumentException("Category name already exists.");
+            }
         }
     }
 }
