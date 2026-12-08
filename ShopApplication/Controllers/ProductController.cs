@@ -107,18 +107,26 @@ namespace ShopApplication.Controllers
                     Console.WriteLine("Enter correct price.");
                 }
 
+                ExecuteWithErrorHandling(() =>
+                {
+                    var categories = _categoryService.GetAll();
+
+                    if (categories.Count == 0)
+                    {
+                        Console.WriteLine("No categories.");
+                        return;
+                    }
+                    foreach (var category in categories)
+                    {
+                        Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
+                    }
+                });
                 while (true)
                 {
                     Console.Write("Enter category name (type exit for quit): ");
                     string? categoryName = Console.ReadLine()?.Trim();
 
                     if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
-
-                    //if (string.IsNullOrWhiteSpace(categoryName))
-                    //{
-                    //    Console.WriteLine("Category name cannot be empty.");
-                    //    continue;
-                    //}
 
                     bool created = false;
 
@@ -179,20 +187,20 @@ namespace ShopApplication.Controllers
             });
             while (loop)
             {
-                Console.Write("Enter the product name (type exit for quit): ");
-                string? productName = Console.ReadLine()?.Trim();
+                Console.Write("Enter the product id (type exit for quit): ");
+                string? productId = Console.ReadLine()?.Trim();
 
-                if (productName is null || string.Equals(productName, "exit", StringComparison.OrdinalIgnoreCase)) return;
-
+                if (productId is null || string.Equals(productId, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                if (!int.TryParse(productId, out int id) || id <= 0)
+                {
+                    Console.WriteLine("Please enter number greater than 0.");
+                    continue;
+                }
                 Product? selectedProduct = null;
 
                 ExecuteWithErrorHandling(() =>
                 {
-                    selectedProduct = _productService.SearchByName(productName)
-                        .FirstOrDefault(product => string.Equals(
-                            product.Name?.Trim(),
-                            productName,
-                            StringComparison.OrdinalIgnoreCase));
+                    selectedProduct = _productService.GetById(id);
 
                     if (selectedProduct is null)
                     {
@@ -202,33 +210,35 @@ namespace ShopApplication.Controllers
 
                 if (selectedProduct is null) continue;
 
-                int productId = selectedProduct.Id;
-
                 string? newName;
 
                 while (true)
                 {
-                    Console.Write("Enter the new product name (type exit for quit): ");
+                    Console.Write($"Enter new product name (Enter keeps {selectedProduct.Name}, exit for quit): ");
                     newName = Console.ReadLine()?.Trim();
 
-                    if (newName is null || string.Equals(newName, "exit", StringComparison.OrdinalIgnoreCase)) return;
-
-                    if (!string.IsNullOrWhiteSpace(newName))
+                    if (string.Equals(newName, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                    if (string.IsNullOrWhiteSpace(newName))
                     {
+                        newName = selectedProduct.Name;
                         break;
                     }
-
-                    Console.WriteLine("Product name cannot be empty.");
                 }
 
                 int newCount;
 
                 while (true)
                 {
-                    Console.Write("Enter the new count (type exit for quit): ");
+                    Console.Write($"Enter new count (Enter keeps {selectedProduct.Count}, exit for quit): ");
                     string? input = Console.ReadLine()?.Trim();
 
-                    if (input is null || string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                    if (string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase)) return;
+
+                    if (string.IsNullOrWhiteSpace(input))
+                    {
+                        newCount = selectedProduct.Count;
+                        break;
+                    }
 
                     if (int.TryParse(input, out newCount) && newCount >= 0)
                     {
@@ -242,13 +252,18 @@ namespace ShopApplication.Controllers
 
                 while (true)
                 {
-                    Console.Write("Enter the new price (type exit for quit): ");
+                    Console.Write($"Enter new price (Enter keeps {selectedProduct.Price}, exit for quit): ");
                     string? input = Console.ReadLine()?.Trim();
 
-                    if (input is null ||
-                        string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase))
                     {
                         return;
+                    }
+
+                    if (string.IsNullOrWhiteSpace(input))
+                    {
+                        newPrice = selectedProduct.Price;
+                        break;
                     }
 
                     if (decimal.TryParse(input, out newPrice) && newPrice >= 0)
@@ -259,21 +274,33 @@ namespace ShopApplication.Controllers
                     Console.WriteLine("Enter correct price.");
                 }
 
+                ExecuteWithErrorHandling(() =>
+                {
+                    var categories = _categoryService.GetAll();
+
+                    if (categories.Count == 0)
+                    {
+                        Console.WriteLine("No categories.");
+                        return;
+                    }
+                    foreach (var category in categories)
+                    {
+                        Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
+                    }
+                });
                 while (true)
                 {
-                    Console.Write("Enter the category name (type exit for quit): ");
+                    Console.Write($"Enter category name (Enter keeps {selectedProduct.Category.Name}, exit for quit): ");
                     string? categoryName = Console.ReadLine()?.Trim();
 
-                    if (categoryName is null ||
-                        string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase))
                     {
                         return;
                     }
-
                     if (string.IsNullOrWhiteSpace(categoryName))
                     {
-                        Console.WriteLine("Category name cannot be empty.");
-                        continue;
+                        categoryName = selectedProduct.Category.Name;
+                        break;
                     }
 
                     bool updated = false;
@@ -292,7 +319,7 @@ namespace ShopApplication.Controllers
                             return;
                         }
 
-                        _productService.Update(productId, new Product
+                        _productService.Update(id, new Product
                         {
                             Name = newName,
                             Count = newCount,
@@ -383,17 +410,7 @@ namespace ShopApplication.Controllers
                 Console.Write("Enter product name (type exit for quit): ");
                 string? name = Console.ReadLine()?.Trim();
 
-                if (name is null ||
-                    string.Equals(name, "exit", StringComparison.OrdinalIgnoreCase))
-                {
-                    return;
-                }
-
-                if (string.IsNullOrWhiteSpace(name))
-                {
-                    Console.WriteLine("Product name cannot be empty.");
-                    continue;
-                }
+                if(string.Equals(name, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                 bool found = false;
 

@@ -47,15 +47,16 @@ namespace ShopApplication.Menus
         }
         private static void GetCategoryMenu()
         {
+            //Console.ForegroundColor = ConsoleColor.Blue;
             Console.WriteLine("\n----------CATEGORIES----------\n" +
                 "1. Get all categories " +
-                "2. GetByIdCategory " +
-                "3. CreateCategory \n" +
-                "4. UpdateCategory " +
-                "5. DeleteCategory " +
-                "6. SortCategory \n" +
-                "7. SearchCategory " +
-                "8. FilterProductsByCategoryName " +
+                "2. Get by id Category " +
+                "3. Create Category \n" +
+                "4. Update Category " +
+                "5. Delete Category " +
+                "6. Sort Category \n" +
+                "7. Search Category " +
+                "8. Filter Products by Category name " +
                 "0. Back");
         }
     }

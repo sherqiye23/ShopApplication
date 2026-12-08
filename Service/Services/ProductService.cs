@@ -21,18 +21,18 @@ namespace Service.Services
                 throw new ArgumentNullException(nameof(product));
 
             if (string.IsNullOrWhiteSpace(product.Name))
-                throw new ArgumentException("Product name boş ola bilməz.");
+                throw new ArgumentException("Product name not must be null.");
 
             if (product.Count < 0 || product.Price < 0)
-                throw new ArgumentException("Count və Price mənfi ola bilməz.");
+                throw new ArgumentException("Count and Price not must be negative.");
 
             if (product.Category == null)
-                throw new ArgumentException("Category seçilməlidir.");
+                throw new ArgumentException("Category must be selected.");
 
             var category = _categoryRepository.GetById(product.Category.Id);
 
             if (category == null)
-                throw new Exception("Category tapılmadı.");
+                throw new Exception("No Category.");
 
             product.Category = category;
 
@@ -47,21 +47,21 @@ namespace Service.Services
             var data = _productRepository.GetById(productId.Value);
 
             if (data == null)
-                throw new Exception("Product tapılmadı.");
+                throw new Exception("No Product.");
 
             if (string.IsNullOrWhiteSpace(product.Name))
-                throw new ArgumentException("Product name boş ola bilməz.");
+                throw new ArgumentException("Product name not must be null.");
 
             if (product.Count < 0 || product.Price < 0)
-                throw new ArgumentException("Count və Price mənfi ola bilməz.");
+                throw new ArgumentException("Count and Price not must be negative.");
 
             if (product.Category == null)
-                throw new ArgumentException("Category seçilməlidir.");
+                throw new ArgumentException("Category must be selected.");
 
             var category = _categoryRepository.GetById(product.Category.Id);
 
             if (category == null)
-                throw new Exception("Category tapılmadı.");
+                throw new Exception("No Category.");
 
             data.Name = product.Name;
             data.Count = product.Count;
@@ -79,7 +79,7 @@ namespace Service.Services
             var data = _productRepository.GetById(productId.Value);
 
             if (data == null)
-                throw new Exception("Product tapılmadı.");
+                throw new Exception("No Product.");
 
             _productRepository.Delete(data);
         }
@@ -92,7 +92,7 @@ namespace Service.Services
             var data = _productRepository.GetById(productId.Value);
 
             if (data == null)
-                throw new Exception("Product tapılmadı.");
+                throw new Exception("No Product.");
 
             return data;
         }
@@ -104,8 +104,7 @@ namespace Service.Services
 
         public List<Product> SearchByName(string name)
         {
-            if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentException("Name boş ola bilməz.");
+            if (string.IsNullOrWhiteSpace(name)) GetAll();
 
             return _productRepository.SearchByName(name);
         }

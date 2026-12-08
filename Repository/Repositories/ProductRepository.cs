@@ -1,4 +1,5 @@
 ﻿using Domain.Models;
+using Repository.Data;
 using Repository.Repositories.IRepositories;
 
 namespace Repository.Repositories
@@ -7,12 +8,12 @@ namespace Repository.Repositories
     {
         public List<Product> SortProductsByPrice()
         {
-            return _context._list.OrderBy(p => p.Price).ToList();
+            return AppDbContext<Product>._list.OrderBy(p => p.Price).ToList();
         }
 
         public override void Update(Product entity)
         {
-            var data = _context._list.FirstOrDefault(x => x.Id == entity.Id);
+            var data = AppDbContext<Product>._list.FirstOrDefault(x => x.Id == entity.Id);
             if (data == null)
             {
                 throw new NullReferenceException();
