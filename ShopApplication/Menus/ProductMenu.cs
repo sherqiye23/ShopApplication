@@ -1,10 +1,5 @@
 ﻿using Service.Helpers.Enums;
 using ShopApplication.Controllers;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ShopApplication.Menus
 {
@@ -59,15 +54,15 @@ namespace ShopApplication.Menus
 
         private static void GetProductMenu()
         {
-            Console.WriteLine("\nProduct menu");
-            Console.WriteLine("1. Get all products");
-            Console.WriteLine("2. Get by id product");
-            Console.WriteLine("3. Create product");
-            Console.WriteLine("4. Update product");
-            Console.WriteLine("5. Delete product");
-            Console.WriteLine("6. Sort products by price");
-            Console.WriteLine("7. Search products by name");
-            Console.WriteLine("0. Back");
+            Console.WriteLine("\n----------PRODUCTS----------\n" +
+               "1. Get all products " +
+               "2. Get by id product " +
+               "3. Create product \n" +
+               "4. Update product " +
+               "5. Delete product " +
+               "6. Sort products by price \n" +
+               "7. Search products by name " +
+               "0. Back");
 
         }
     }

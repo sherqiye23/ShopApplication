@@ -1,10 +1,11 @@
 ﻿using Domain.Models;
+using Service.Helpers.Extension;
 using Service.Services;
 using Service.Services.IServices;
 
 namespace ShopApplication.Controllers
 {
-    public class ProductController
+    public class ProductController : ConsoleOperation
     {
         private readonly IProductService _productService;
         private readonly ICategoryService _categoryService;
@@ -13,18 +14,6 @@ namespace ShopApplication.Controllers
         {
             _productService = new ProductService();
             _categoryService = new CategoryService();
-        }
-
-        private void ExecuteWithErrorHandling(Action operation)
-        {
-            try
-            {
-                operation();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
         }
 
         public void GetAllProducts()
@@ -169,7 +158,26 @@ namespace ShopApplication.Controllers
 
         public void UpdateProduct()
         {
-            while (true)
+            bool loop = true;
+            ExecuteWithErrorHandling(() =>
+            {
+                var products = _productService.GetAll();
+
+                if (products.Count == 0)
+                {
+                    Console.WriteLine("No products.");
+                    loop = false;
+                    return;
+                }
+
+                foreach (var product in products)
+                {
+                    Console.WriteLine(
+                        $"{product.Id} - Name: {product.Name} - Count: {product.Count} - " +
+                        $"Price: {product.Price} - Category: {product.Category.Name} - {product.CreatedDate}");
+                }
+            });
+            while (loop)
             {
                 Console.Write("Enter the product name (type exit for quit): ");
                 string? productName = Console.ReadLine()?.Trim();
@@ -306,7 +314,26 @@ namespace ShopApplication.Controllers
 
         public void DeleteProduct()
         {
-            while (true)
+            bool loop = true;
+            ExecuteWithErrorHandling(() =>
+            {
+                var products = _productService.GetAll();
+
+                if (products.Count == 0)
+                {
+                    Console.WriteLine("No products.");
+                    loop = false;
+                    return;
+                }
+
+                foreach (var product in products)
+                {
+                    Console.WriteLine(
+                        $"{product.Id} - Name: {product.Name} - Count: {product.Count} - " +
+                        $"Price: {product.Price} - Category: {product.Category.Name} - {product.CreatedDate}");
+                }
+            });
+            while (loop)
             {
                 Console.Write("Enter the product id (type exit for quit): ");
                 string? input = Console.ReadLine()?.Trim();

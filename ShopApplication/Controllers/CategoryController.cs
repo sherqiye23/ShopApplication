@@ -1,29 +1,17 @@
 ﻿using Domain.Models;
+using Service.Helpers.Extension;
 using Service.Services;
 using Service.Services.IServices;
 
 namespace ShopApplication.Controllers
 {
-    public class CategoryController
+    public class CategoryController : ConsoleOperation
     {
         private readonly ICategoryService _categoryService;
 
         public CategoryController()
         {
             _categoryService = new CategoryService();
-        }
-
-        // ConsoleOperation
-        private void ExecuteWithErrorHandling(Action operation)
-        {
-            try
-            {
-                operation();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
         }
 
         // operations
@@ -116,7 +104,23 @@ namespace ShopApplication.Controllers
         }
         public void UpdateCategory()
         {
-            while (true)
+            bool loop = true;
+            ExecuteWithErrorHandling(() =>
+            {
+                var categories = _categoryService.GetAll();
+
+                if (categories.Count == 0)
+                {
+                    Console.WriteLine("No categories.");
+                    loop = false;
+                    return;
+                }
+                foreach (var category in categories)
+                {
+                    Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
+                }
+            });
+            while (loop)
             {
                 Console.Write("Enter category name (type exit for quit): ");
                 string? categoryName = Console.ReadLine()?.Trim();
@@ -180,7 +184,23 @@ namespace ShopApplication.Controllers
         }
         public void DeleteCategory()
         {
-            while (true)
+            bool loop = true;
+            ExecuteWithErrorHandling(() =>
+            {
+                var categories = _categoryService.GetAll();
+
+                if (categories.Count == 0)
+                {
+                    Console.WriteLine("No categories.");
+                    loop = false;
+                    return;
+                }
+                foreach (var category in categories)
+                {
+                    Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
+                }
+            });
+            while (loop)
             {
                 Console.Write("Enter category id (type exit for quit): ");
                 string? categoryId = Console.ReadLine()?.Trim();

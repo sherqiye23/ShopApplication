@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\serqi\\Desktop\\ShopApplication\\ShopApplication\\ShopApplication.csproj": {}
+    "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\ShopApplication\\ShopApplication.csproj": {}
   },
   "projects": {
-    "C:\\Users\\serqi\\Desktop\\ShopApplication\\Domain\\Domain.csproj": {
+    "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Domain\\Domain.csproj",
-        "packagesPath": "C:\\Users\\serqi\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Domain\\obj\\",
+        "projectPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Domain\\Domain.csproj",
+        "packagesPath": "C:\\Users\\shargiyaag\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\serqi\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\shargiyaag\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,11 +26,11 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
-            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {}
           }
@@ -45,11 +45,10 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
-          "framework": "net8.0",
           "targetAlias": "net8.0",
           "imports": [
             "net461",
@@ -62,43 +61,29 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\serqi\\Desktop\\ShopApplication\\Repository\\Repository.csproj": {
+    "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Repository\\Repository.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Repository\\Repository.csproj",
+        "projectUniqueName": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Repository\\Repository.csproj",
         "projectName": "Repository",
-        "projectPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Repository\\Repository.csproj",
-        "packagesPath": "C:\\Users\\serqi\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Repository\\obj\\",
+        "projectPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Repository\\Repository.csproj",
+        "packagesPath": "C:\\Users\\shargiyaag\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Repository\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\serqi\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\shargiyaag\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -107,15 +92,15 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
-            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\serqi\\Desktop\\ShopApplication\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Domain\\Domain.csproj"
+              "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Domain\\Domain.csproj"
               }
             }
           }
@@ -130,11 +115,10 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
-          "framework": "net8.0",
           "targetAlias": "net8.0",
           "imports": [
             "net461",
@@ -147,43 +131,29 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\serqi\\Desktop\\ShopApplication\\Service\\Service.csproj": {
+    "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Service\\Service.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Service\\Service.csproj",
+        "projectUniqueName": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Service\\Service.csproj",
         "projectName": "Service",
-        "projectPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Service\\Service.csproj",
-        "packagesPath": "C:\\Users\\serqi\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Service\\obj\\",
+        "projectPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Service\\Service.csproj",
+        "packagesPath": "C:\\Users\\shargiyaag\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Service\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\serqi\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\shargiyaag\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -192,15 +162,15 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
-            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\serqi\\Desktop\\ShopApplication\\Repository\\Repository.csproj": {
-                "projectPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Repository\\Repository.csproj"
+              "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Repository\\Repository.csproj": {
+                "projectPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Repository\\Repository.csproj"
               }
             }
           }
@@ -215,11 +185,10 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
-          "framework": "net8.0",
           "targetAlias": "net8.0",
           "imports": [
             "net461",
@@ -232,43 +201,29 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\serqi\\Desktop\\ShopApplication\\ShopApplication\\ShopApplication.csproj": {
+    "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\ShopApplication\\ShopApplication.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\serqi\\Desktop\\ShopApplication\\ShopApplication\\ShopApplication.csproj",
+        "projectUniqueName": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\ShopApplication\\ShopApplication.csproj",
         "projectName": "ShopApplication",
-        "projectPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\ShopApplication\\ShopApplication.csproj",
-        "packagesPath": "C:\\Users\\serqi\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\ShopApplication\\obj\\",
+        "projectPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\ShopApplication\\ShopApplication.csproj",
+        "packagesPath": "C:\\Users\\shargiyaag\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\ShopApplication\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\serqi\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\shargiyaag\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -277,15 +232,15 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
-            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\serqi\\Desktop\\ShopApplication\\Service\\Service.csproj": {
-                "projectPath": "C:\\Users\\serqi\\Desktop\\ShopApplication\\Service\\Service.csproj"
+              "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Service\\Service.csproj": {
+                "projectPath": "C:\\Users\\shargiyaag\\Desktop\\ShopApplication\\Service\\Service.csproj"
               }
             }
           }
@@ -300,11 +255,10 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
-          "framework": "net8.0",
           "targetAlias": "net8.0",
           "imports": [
             "net461",
@@ -317,30 +271,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Host.win-x64",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

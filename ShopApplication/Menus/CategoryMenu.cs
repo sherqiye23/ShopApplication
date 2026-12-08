@@ -47,7 +47,8 @@ namespace ShopApplication.Menus
         }
         private static void GetCategoryMenu()
         {
-            Console.WriteLine("\n1. Get all categories " +
+            Console.WriteLine("\n----------CATEGORIES----------\n" +
+                "1. Get all categories " +
                 "2. GetByIdCategory " +
                 "3. CreateCategory \n" +
                 "4. UpdateCategory " +
