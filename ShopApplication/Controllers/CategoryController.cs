@@ -2,7 +2,7 @@
 using Service.Helpers.Extension;
 using Service.Services;
 using Service.Services.IServices;
-using System.Xml.Linq;
+using System.Text.RegularExpressions;
 
 namespace ShopApplication.Controllers
 {
@@ -76,15 +76,9 @@ namespace ShopApplication.Controllers
 
                 if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
-                var category = _categoryService.SearchByName(categoryName)
-                        .FirstOrDefault(item => string.Equals(
-                            item.Name?.Trim(),
-                            categoryName,
-                            StringComparison.OrdinalIgnoreCase));
-
-                if (category is not null)
+                if (Regex.IsMatch(categoryName, @"\d"))
                 {
-                    Console.WriteLine("Category already exists.");
+                    Console.WriteLine("Category name cannot contain digits.");
                     continue;
                 }
 
@@ -137,7 +131,7 @@ namespace ShopApplication.Controllers
                 ExecuteWithErrorHandling(() =>
                 {
                     selectedCategory = _categoryService.GetById(id);
-                    
+
                     if (selectedCategory is null)
                     {
                         Console.WriteLine("Category not found.");
@@ -153,22 +147,16 @@ namespace ShopApplication.Controllers
 
                     if (string.IsNullOrWhiteSpace(newName) || string.Equals(newName, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
+                    if (Regex.IsMatch(newName, @"\d"))
+                    {
+                        Console.WriteLine("Category name cannot contain digits.");
+                        continue;
+                    }
+
                     bool updated = false;
 
                     ExecuteWithErrorHandling(() =>
                     {
-                        bool nameExists = _categoryService.SearchByName(newName)
-                            .Any(category => string.Equals(
-                                category.Name?.Trim(),
-                                newName,
-                                StringComparison.OrdinalIgnoreCase));
-
-                        if (nameExists)
-                        {
-                            Console.WriteLine("Category name already exists.");
-                            return;
-                        }
-
                         _categoryService.Update(id, new Category { Name = newName });
                         updated = true;
                     });
@@ -212,21 +200,9 @@ namespace ShopApplication.Controllers
                 }
 
                 bool deleted = false;
-                var category = _categoryService.GetById(id);
-
-                if (category is null)
-                {
-                    Console.WriteLine("Category not found.");
-                    continue;
-                }
-                if (category.Products.Count > 0)
-                {
-                    Console.WriteLine("Category's has products.");
-                    continue;
-                }
                 ExecuteWithErrorHandling(() =>
                 {
-                    _categoryService.Delete(category.Id);
+                    _categoryService.Delete(id);
                     deleted = true;
                 });
 
@@ -244,7 +220,7 @@ namespace ShopApplication.Controllers
                 Console.Write("Enter category name (type exit for quit): ");
                 string? categoryName = Console.ReadLine()?.Trim();
 
-                if(string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                 bool found = false;
 

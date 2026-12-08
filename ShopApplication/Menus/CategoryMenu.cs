@@ -54,7 +54,7 @@ namespace ShopApplication.Menus
                 "3. Create Category \n" +
                 "4. Update Category " +
                 "5. Delete Category " +
-                "6. Sort Category \n" +
+                "6. Sort Category by name \n" +
                 "7. Search Category " +
                 "8. Filter Products by Category name " +
                 "0. Back");
