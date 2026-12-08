@@ -2,6 +2,7 @@
 using Service.Helpers.Extension;
 using Service.Services;
 using Service.Services.IServices;
+using System.Xml.Linq;
 
 namespace ShopApplication.Controllers
 {
@@ -122,21 +123,21 @@ namespace ShopApplication.Controllers
             });
             while (loop)
             {
-                Console.Write("Enter category name (type exit for quit): ");
-                string? categoryName = Console.ReadLine()?.Trim();
+                Console.Write("Enter category id (type exit for quit): ");
+                string? categoryId = Console.ReadLine()?.Trim();
 
-                if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
-
+                if (categoryId is null || string.Equals(categoryId, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                if (!int.TryParse(categoryId, out int id) || id <= 0)
+                {
+                    Console.WriteLine("Please enter number greater than 0.");
+                    continue;
+                }
                 Category? selectedCategory = null;
 
                 ExecuteWithErrorHandling(() =>
                 {
-                    selectedCategory = _categoryService.SearchByName(categoryName)
-                        .FirstOrDefault(category => string.Equals(
-                            category.Name?.Trim(),
-                            categoryName,
-                            StringComparison.OrdinalIgnoreCase));
-
+                    selectedCategory = _categoryService.GetById(id);
+                    
                     if (selectedCategory is null)
                     {
                         Console.WriteLine("Category not found.");
@@ -144,8 +145,6 @@ namespace ShopApplication.Controllers
                 });
 
                 if (selectedCategory is null) continue;
-
-                int categoryId = selectedCategory.Id;
 
                 while (true)
                 {
@@ -170,7 +169,7 @@ namespace ShopApplication.Controllers
                             return;
                         }
 
-                        _categoryService.Update(categoryId, new Category { Name = newName });
+                        _categoryService.Update(id, new Category { Name = newName });
                         updated = true;
                     });
 
@@ -245,7 +244,7 @@ namespace ShopApplication.Controllers
                 Console.Write("Enter category name (type exit for quit): ");
                 string? categoryName = Console.ReadLine()?.Trim();
 
-                if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                if(string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                 bool found = false;
 

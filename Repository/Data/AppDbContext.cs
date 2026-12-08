@@ -4,7 +4,7 @@ namespace Repository.Data
 {
     public class AppDbContext<T> where T : BaseEntity
     {
-        public List<T> _list;
+        public static List<T> _list;
 
         public AppDbContext()
         {

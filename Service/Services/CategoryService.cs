@@ -22,7 +22,7 @@ namespace Service.Services
         {
             if (categoryId == null)
             {
-                throw new ArgumentNullException(nameof(categoryId), "CategoryId yoxdur.");
+                throw new ArgumentNullException(nameof(categoryId), "No Category Id.");
             }
             var data = _categoryRepository.GetById(categoryId.Value);
             if (data == null)
@@ -35,7 +35,7 @@ namespace Service.Services
         public List<Product> FilterProductsByCategoryName(string categoryName)
         {
             if (string.IsNullOrWhiteSpace(categoryName))
-                throw new ArgumentException("categoryName boş ola bilməz.");
+                throw new ArgumentException("categoryName not must be null.");
 
             return _categoryRepository.FilterProductsByCategoryName(categoryName);
         }
@@ -49,7 +49,7 @@ namespace Service.Services
         {
             if (categoryId == null)
             {
-                throw new ArgumentNullException(nameof(categoryId), "CategoryId yoxdur.");
+                throw new ArgumentNullException(nameof(categoryId), "No Category Id.");
             }
             var data = _categoryRepository.GetById(categoryId.Value);
             if (data == null)
@@ -61,8 +61,7 @@ namespace Service.Services
 
         public List<Category> SearchByName(string name)
         {
-            if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentException("Name boş ola bilməz.");
+            if (string.IsNullOrWhiteSpace(name)) return GetAll();
 
             return _categoryRepository.SearchByName(name);
         }
@@ -76,7 +75,7 @@ namespace Service.Services
         {
             if (categoryId == null)
             {
-                throw new ArgumentNullException(nameof(categoryId), "CategoryId yoxdur.");
+                throw new ArgumentNullException(nameof(categoryId), "No Category Id.");
             }
             var data = _categoryRepository.GetById(categoryId.Value);
             if (data == null)
