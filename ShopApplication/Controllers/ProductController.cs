@@ -1,12 +1,13 @@
-﻿using Domain.Models;
-using Service.Helpers.Extension;
+using Domain.Models;
 using Service.Services;
 using Service.Services.IServices;
+using System.Globalization;
 using System.Text.RegularExpressions;
+using ShopApplication.UI;
 
 namespace ShopApplication.Controllers
 {
-    public class ProductController : ConsoleOperation
+    public class ProductController
     {
         private readonly ProductService _productService;
         private readonly ICategoryService _categoryService;
@@ -19,22 +20,17 @@ namespace ShopApplication.Controllers
 
         public void GetAllProducts()
         {
-            ExecuteWithErrorHandling(() =>
+            ConsoleUi.RunOperation(() =>
             {
                 var products = _productService.GetAll();
 
                 if (products.Count == 0)
                 {
-                    Console.WriteLine("No products.");
+                    ConsoleUi.Info("No products.");
                     return;
                 }
 
-                foreach (var product in products)
-                {
-                    Console.WriteLine(
-                        $"{product.Id} - Name: {product.Name} - Count: {product.Count} - " +
-                        $"Price: {product.Price} - Category: {product.Category.Name} - {product.CreatedDate}");
-                }
+                ConsoleUi.ProductTable(products);
             });
         }
 
@@ -42,27 +38,24 @@ namespace ShopApplication.Controllers
         {
             while (true)
             {
-                Console.Write("Enter product id (type exit for quit): ");
-                string? input = Console.ReadLine()?.Trim();
+                ConsoleUi.Prompt($"Enter product id ({ConsoleUi.BackHint}): ");
+                string? input = ConsoleUi.ReadInput();
 
                 if (input is null || string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                 if (!int.TryParse(input, out int id) || id <= 0)
                 {
-                    Console.WriteLine("Please enter correct id.");
+                    ConsoleUi.Error("Please enter correct id.");
                     continue;
                 }
 
                 bool found = false;
 
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     var product = _productService.GetById(id);
 
-                    Console.WriteLine(
-                        $"{product.Id} - {product.Name} - Count: {product.Count} - " +
-                        $"Price: {product.Price} - Category: {product.Category.Name} - " +
-                        $"Created: {product.CreatedDate}");
+                    ConsoleUi.ProductTable([product]);
 
                     found = true;
                 });
@@ -75,20 +68,26 @@ namespace ShopApplication.Controllers
         {
             while (true)
             {
-                Console.Write("Enter product name (type exit for quit): ");
-                string? name = Console.ReadLine()?.Trim();
+                ConsoleUi.Prompt($"Enter product name ({ConsoleUi.BackHint}): ");
+                string? name = ConsoleUi.ReadInput();
 
                 if (name is null || string.Equals(name, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
+                if (string.IsNullOrWhiteSpace(name))
+                {
+                    ConsoleUi.Error("Product name cannot be empty.");
+                    continue;
+                }
+
                 if (Regex.IsMatch(name, @"\d"))
                 {
-                    Console.WriteLine("Product name cannot contain digits.");
+                    ConsoleUi.Error("Product name cannot contain digits.");
                     continue;
                 }
 
                 if (_productService.NameExists(name))
                 {
-                    Console.WriteLine("Product name already exists.");
+                    ConsoleUi.Error("Product name already exists.");
                     continue;
                 }
 
@@ -96,54 +95,51 @@ namespace ShopApplication.Controllers
 
                 while (true)
                 {
-                    Console.Write("Enter product count (type exit for quit): ");
-                    string? input = Console.ReadLine()?.Trim();
+                    ConsoleUi.Prompt($"Enter product count ({ConsoleUi.BackHint}): ");
+                    string? input = ConsoleUi.ReadInput();
 
                     if (input is null || string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                     if (int.TryParse(input, out count) && count >= 0) break;
 
-                    Console.WriteLine("Enter correct count.");
+                    ConsoleUi.Error("Enter correct count.");
                 }
 
                 decimal price;
 
                 while (true)
                 {
-                    Console.Write("Enter product price (type exit for quit): ");
-                    string? input = Console.ReadLine()?.Trim();
+                    ConsoleUi.Prompt($"Enter product price ({ConsoleUi.BackHint}): ");
+                    string? input = ConsoleUi.ReadInput();
 
                     if (input is null || string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
-                    if (decimal.TryParse(input, out price) && price >= 0) break;
+                    if (TryParsePrice(input, out price)) break;
 
-                    Console.WriteLine("Enter correct price.");
+                    ConsoleUi.Error("Enter correct price.");
                 }
 
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     var categories = _categoryService.GetAll();
 
                     if (categories.Count == 0)
                     {
-                        Console.WriteLine("No categories.");
+                        ConsoleUi.Info("No categories.");
                         return;
                     }
-                    foreach (var category in categories)
-                    {
-                        Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
-                    }
+                    ConsoleUi.CategoryTable(categories);
                 });
                 while (true)
                 {
-                    Console.Write("Enter category name (type exit for quit): ");
-                    string? categoryName = Console.ReadLine()?.Trim();
+                    ConsoleUi.Prompt($"Enter category name ({ConsoleUi.BackHint}): ");
+                    string? categoryName = ConsoleUi.ReadInput();
 
                     if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                     bool created = false;
 
-                    ExecuteWithErrorHandling(() =>
+                    ConsoleUi.RunOperation(() =>
                     {
                         var category = _categoryService.SearchByName(categoryName)
                             .FirstOrDefault(item => string.Equals(
@@ -153,7 +149,7 @@ namespace ShopApplication.Controllers
 
                         if (category is null)
                         {
-                            Console.WriteLine("Category not found.");
+                            ConsoleUi.Error("Category not found.");
                             return;
                         }
 
@@ -170,7 +166,7 @@ namespace ShopApplication.Controllers
 
                     if (created)
                     {
-                        Console.WriteLine("Product created.");
+                        ConsoleUi.Success("Product created.");
                         return;
                     }
                 }
@@ -180,44 +176,39 @@ namespace ShopApplication.Controllers
         public void UpdateProduct()
         {
             bool loop = true;
-            ExecuteWithErrorHandling(() =>
+            ConsoleUi.RunOperation(() =>
             {
                 var products = _productService.GetAll();
 
                 if (products.Count == 0)
                 {
-                    Console.WriteLine("No products.");
+                    ConsoleUi.Info("No products.");
                     loop = false;
                     return;
                 }
 
-                foreach (var product in products)
-                {
-                    Console.WriteLine(
-                        $"{product.Id} - Name: {product.Name} - Count: {product.Count} - " +
-                        $"Price: {product.Price} - Category: {product.Category.Name} - {product.CreatedDate}");
-                }
+                ConsoleUi.ProductTable(products);
             });
             while (loop)
             {
-                Console.Write("Enter the product id (type exit for quit): ");
-                string? productId = Console.ReadLine()?.Trim();
+                ConsoleUi.Prompt($"Enter the product id ({ConsoleUi.BackHint}): ");
+                string? productId = ConsoleUi.ReadInput();
 
                 if (productId is null || string.Equals(productId, "exit", StringComparison.OrdinalIgnoreCase)) return;
                 if (!int.TryParse(productId, out int id) || id <= 0)
                 {
-                    Console.WriteLine("Please enter number greater than 0.");
+                    ConsoleUi.Error("Please enter number greater than 0.");
                     continue;
                 }
                 Product? selectedProduct = null;
 
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     selectedProduct = _productService.GetById(id);
 
                     if (selectedProduct is null)
                     {
-                        Console.WriteLine("Product not found.");
+                        ConsoleUi.Error("Product not found.");
                     }
                 });
 
@@ -227,8 +218,8 @@ namespace ShopApplication.Controllers
 
                 while (true)
                 {
-                    Console.Write($"Enter new product name (Enter keeps {selectedProduct.Name}, exit for quit): ");
-                    newName = Console.ReadLine()?.Trim();
+                    ConsoleUi.Prompt($"Enter new product name (Enter keeps {selectedProduct.Name}, {ConsoleUi.BackHint}): ");
+                    newName = ConsoleUi.ReadInput();
 
                     if (newName is null || string.Equals(newName, "exit", StringComparison.OrdinalIgnoreCase)) return;
                     if (string.IsNullOrWhiteSpace(newName))
@@ -238,13 +229,13 @@ namespace ShopApplication.Controllers
 
                     if (Regex.IsMatch(newName, @"\d"))
                     {
-                        Console.WriteLine("Product name cannot contain digits.");
+                        ConsoleUi.Error("Product name cannot contain digits.");
                         continue;
                     }
 
                     if (_productService.NameExists(newName, id))
                     {
-                        Console.WriteLine("Product name already exists.");
+                        ConsoleUi.Error("Product name already exists.");
                         continue;
                     }
 
@@ -255,10 +246,10 @@ namespace ShopApplication.Controllers
 
                 while (true)
                 {
-                    Console.Write($"Enter new count (Enter keeps {selectedProduct.Count}, exit for quit): ");
-                    string? input = Console.ReadLine()?.Trim();
+                    ConsoleUi.Prompt($"Enter new count (Enter keeps {selectedProduct.Count}, {ConsoleUi.BackHint}): ");
+                    string? input = ConsoleUi.ReadInput();
 
-                    if (string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase)) return;
+                    if (input is null || string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                     if (string.IsNullOrWhiteSpace(input))
                     {
@@ -271,17 +262,17 @@ namespace ShopApplication.Controllers
                         break;
                     }
 
-                    Console.WriteLine("Enter correct count.");
+                    ConsoleUi.Error("Enter correct count.");
                 }
 
                 decimal newPrice;
 
                 while (true)
                 {
-                    Console.Write($"Enter new price (Enter keeps {selectedProduct.Price}, exit for quit): ");
-                    string? input = Console.ReadLine()?.Trim();
+                    ConsoleUi.Prompt($"Enter new price (Enter keeps {selectedProduct.Price}, {ConsoleUi.BackHint}): ");
+                    string? input = ConsoleUi.ReadInput();
 
-                    if (string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase))
+                    if (input is null || string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase))
                     {
                         return;
                     }
@@ -292,32 +283,29 @@ namespace ShopApplication.Controllers
                         break;
                     }
 
-                    if (decimal.TryParse(input, out newPrice) && newPrice >= 0)
+                    if (TryParsePrice(input, out newPrice))
                     {
                         break;
                     }
 
-                    Console.WriteLine("Enter correct price.");
+                    ConsoleUi.Error("Enter correct price.");
                 }
 
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     var categories = _categoryService.GetAll();
 
                     if (categories.Count == 0)
                     {
-                        Console.WriteLine("No categories.");
+                        ConsoleUi.Info("No categories.");
                         return;
                     }
-                    foreach (var category in categories)
-                    {
-                        Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
-                    }
+                    ConsoleUi.CategoryTable(categories);
                 });
                 while (true)
                 {
-                    Console.Write($"Enter category name (Enter keeps {selectedProduct.Category.Name}, exit for quit): ");
-                    string? categoryName = Console.ReadLine()?.Trim();
+                    ConsoleUi.Prompt($"Enter category name (Enter keeps {selectedProduct.Category.Name}, {ConsoleUi.BackHint}): ");
+                    string? categoryName = ConsoleUi.ReadInput();
 
                     if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase))
                     {
@@ -330,7 +318,7 @@ namespace ShopApplication.Controllers
 
                     bool updated = false;
 
-                    ExecuteWithErrorHandling(() =>
+                    ConsoleUi.RunOperation(() =>
                     {
                         var category = _categoryService.SearchByName(categoryName)
                             .FirstOrDefault(item => string.Equals(
@@ -340,7 +328,7 @@ namespace ShopApplication.Controllers
 
                         if (category is null)
                         {
-                            Console.WriteLine("Category not found.");
+                            ConsoleUi.Error("Category not found.");
                             return;
                         }
 
@@ -357,7 +345,7 @@ namespace ShopApplication.Controllers
 
                     if (updated)
                     {
-                        Console.WriteLine("Product updated.");
+                        ConsoleUi.Success("Product updated.");
                         return;
                     }
                 }
@@ -367,28 +355,23 @@ namespace ShopApplication.Controllers
         public void DeleteProduct()
         {
             bool loop = true;
-            ExecuteWithErrorHandling(() =>
+            ConsoleUi.RunOperation(() =>
             {
                 var products = _productService.GetAll();
 
                 if (products.Count == 0)
                 {
-                    Console.WriteLine("No products.");
+                    ConsoleUi.Info("No products.");
                     loop = false;
                     return;
                 }
 
-                foreach (var product in products)
-                {
-                    Console.WriteLine(
-                        $"{product.Id} - Name: {product.Name} - Count: {product.Count} - " +
-                        $"Price: {product.Price} - Category: {product.Category.Name} - {product.CreatedDate}");
-                }
+                ConsoleUi.ProductTable(products);
             });
             while (loop)
             {
-                Console.Write("Enter the product id (type exit for quit): ");
-                string? input = Console.ReadLine()?.Trim();
+                ConsoleUi.Prompt($"Enter the product id ({ConsoleUi.BackHint}): ");
+                string? input = ConsoleUi.ReadInput();
 
                 if (input is null ||
                     string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase))
@@ -398,12 +381,12 @@ namespace ShopApplication.Controllers
 
                 if (!int.TryParse(input, out int id) || id <= 0)
                 {
-                    Console.WriteLine("Enter correct id number.");
+                    ConsoleUi.Error("Enter correct id number.");
                     continue;
                 }
 
                 bool deleted = false;
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     var product = _productService.GetById(id);
                     _productService.Delete(id);
@@ -413,7 +396,7 @@ namespace ShopApplication.Controllers
 
                 if (deleted)
                 {
-                    Console.WriteLine("Product deleted.");
+                    ConsoleUi.Success("Product deleted.");
                     return;
                 }
             }
@@ -423,29 +406,24 @@ namespace ShopApplication.Controllers
         {
             while (true)
             {
-                Console.Write("Enter product name (type exit for quit): ");
-                string? name = Console.ReadLine()?.Trim();
+                ConsoleUi.Prompt($"Enter product name ({ConsoleUi.BackHint}): ");
+                string? name = ConsoleUi.ReadInput();
 
                 if (name is null || string.Equals(name, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                 bool found = false;
 
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     var products = _productService.SearchByName(name);
 
                     if (products.Count == 0)
                     {
-                        Console.WriteLine("No products found.");
+                        ConsoleUi.Info("No products found.");
                         return;
                     }
 
-                    foreach (var product in products)
-                    {
-                        Console.WriteLine(
-                            $"{product.Id} - {product.Name} - Count: {product.Count} - " +
-                            $"Price: {product.Price} - Category: {product.Category.Name} - {product.CreatedDate}");
-                    }
+                    ConsoleUi.ProductTable(products);
 
                     found = true;
                 });
@@ -457,24 +435,26 @@ namespace ShopApplication.Controllers
             }
         }
 
+        private static bool TryParsePrice(string input, out decimal price)
+        {
+            const NumberStyles style = NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint;
+            return decimal.TryParse(input.Replace(',', '.'), style, CultureInfo.InvariantCulture, out price)
+                && price >= 0;
+        }
+
         public void SortProductsByPrice()
         {
-            ExecuteWithErrorHandling(() =>
+            ConsoleUi.RunOperation(() =>
             {
                 var products = _productService.SortProductsByPrice();
 
                 if (products.Count == 0)
                 {
-                    Console.WriteLine("No products.");
+                    ConsoleUi.Info("No products.");
                     return;
                 }
 
-                foreach (var product in products)
-                {
-                    Console.WriteLine(
-                        $"{product.Id} - {product.Name} - Count: {product.Count} - " +
-                        $"Price: {product.Price} - Category: {product.Category.Name} - {product.CreatedDate}");
-                }
+                ConsoleUi.ProductTable(products);
             });
         }
     }
