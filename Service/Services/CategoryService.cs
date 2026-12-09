@@ -15,8 +15,8 @@ namespace Service.Services
         }
         public void Create(Category category)
         {
-            _categoryRepository.Create(category);
             EnsureUniqueName(category.Name);
+            _categoryRepository.Create(category);
         }
 
         public void Delete(int? categoryId)

@@ -70,12 +70,20 @@ namespace Service.Services
             if (category == null)
                 throw new Exception("No Category.");
 
+            var oldCategory = data.Category;
+
             data.Name = product.Name;
             data.Count = product.Count;
             data.Price = product.Price;
             data.Category = category;
 
             _productRepository.Update(data);
+
+            if (oldCategory.Id != category.Id)
+            {
+                oldCategory.Products.RemoveAll(item => item.Id == data.Id);
+                category.Products.Add(data);
+            }
         }
 
         public void Delete(int? productId)

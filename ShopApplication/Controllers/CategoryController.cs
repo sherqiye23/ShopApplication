@@ -1,12 +1,12 @@
-﻿using Domain.Models;
-using Service.Helpers.Extension;
+using Domain.Models;
 using Service.Services;
 using Service.Services.IServices;
 using System.Text.RegularExpressions;
+using ShopApplication.UI;
 
 namespace ShopApplication.Controllers
 {
-    public class CategoryController : ConsoleOperation
+    public class CategoryController
     {
         private readonly ICategoryService _categoryService;
 
@@ -18,27 +18,37 @@ namespace ShopApplication.Controllers
         // operations
         public void GetAllCategories()
         {
-            ExecuteWithErrorHandling(() =>
+            ConsoleUi.RunOperation(() =>
             {
                 var categories = _categoryService.GetAll();
 
                 if (categories.Count == 0)
                 {
-                    Console.WriteLine("No categories.");
+                    ConsoleUi.Info("No categories.");
                     return;
                 }
-                foreach (var category in categories)
-                {
-                    Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
-                }
+                ConsoleUi.CategoryTable(categories);
             });
         }
         public void GetCategoryById()
         {
-            while (true)
+            bool loop = true;
+            ConsoleUi.RunOperation(() =>
             {
-                Console.Write("Enter category id (type exit for quit): ");
-                string? input = Console.ReadLine()?.Trim();
+                var categories = _categoryService.GetAll();
+
+                if (categories.Count == 0)
+                {
+                    ConsoleUi.Info("No categories.");
+                    loop = false;
+                    return;
+                }
+                ConsoleUi.CategoryTable(categories);
+            });
+            while (loop)
+            {
+                ConsoleUi.Prompt($"Enter category id ({ConsoleUi.BackHint}): ");
+                string? input = ConsoleUi.ReadInput();
 
                 if (input is null ||
                     string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase))
@@ -48,16 +58,16 @@ namespace ShopApplication.Controllers
 
                 if (!int.TryParse(input, out int id) || id <= 0)
                 {
-                    Console.WriteLine("Please enter correct number.");
+                    ConsoleUi.Error("Please enter correct number.");
                     continue;
                 }
 
                 bool found = false;
 
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     var category = _categoryService.GetById(id);
-                    Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
+                    ConsoleUi.CategoryTable([category]);
                     found = true;
                 });
 
@@ -71,20 +81,26 @@ namespace ShopApplication.Controllers
         {
             while (true)
             {
-                Console.Write("Enter category name (type exit for quit): ");
-                string? categoryName = Console.ReadLine()?.Trim();
+                ConsoleUi.Prompt($"Enter category name ({ConsoleUi.BackHint}): ");
+                string? categoryName = ConsoleUi.ReadInput();
 
                 if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
+                if (string.IsNullOrWhiteSpace(categoryName))
+                {
+                    ConsoleUi.Error("Category name cannot be empty.");
+                    continue;
+                }
+
                 if (Regex.IsMatch(categoryName, @"\d"))
                 {
-                    Console.WriteLine("Category name cannot contain digits.");
+                    ConsoleUi.Error("Category name cannot contain digits.");
                     continue;
                 }
 
                 bool created = false;
 
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     _categoryService.Create(new Category { Name = categoryName });
                     created = true;
@@ -92,7 +108,7 @@ namespace ShopApplication.Controllers
 
                 if (created)
                 {
-                    Console.WriteLine("Category created.");
+                    ConsoleUi.Success("Category created.");
                     return;
                 }
             }
@@ -100,41 +116,38 @@ namespace ShopApplication.Controllers
         public void UpdateCategory()
         {
             bool loop = true;
-            ExecuteWithErrorHandling(() =>
+            ConsoleUi.RunOperation(() =>
             {
                 var categories = _categoryService.GetAll();
 
                 if (categories.Count == 0)
                 {
-                    Console.WriteLine("No categories.");
+                    ConsoleUi.Info("No categories.");
                     loop = false;
                     return;
                 }
-                foreach (var category in categories)
-                {
-                    Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
-                }
+                ConsoleUi.CategoryTable(categories);
             });
             while (loop)
             {
-                Console.Write("Enter category id (type exit for quit): ");
-                string? categoryId = Console.ReadLine()?.Trim();
+                ConsoleUi.Prompt($"Enter category id ({ConsoleUi.BackHint}): ");
+                string? categoryId = ConsoleUi.ReadInput();
 
                 if (categoryId is null || string.Equals(categoryId, "exit", StringComparison.OrdinalIgnoreCase)) return;
                 if (!int.TryParse(categoryId, out int id) || id <= 0)
                 {
-                    Console.WriteLine("Please enter number greater than 0.");
+                    ConsoleUi.Error("Please enter number greater than 0.");
                     continue;
                 }
                 Category? selectedCategory = null;
 
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     selectedCategory = _categoryService.GetById(id);
 
                     if (selectedCategory is null)
                     {
-                        Console.WriteLine("Category not found.");
+                        ConsoleUi.Error("Category not found.");
                     }
                 });
 
@@ -142,20 +155,20 @@ namespace ShopApplication.Controllers
 
                 while (true)
                 {
-                    Console.Write("Enter new category name (type exit for quit): ");
-                    string? newName = Console.ReadLine()?.Trim();
+                    ConsoleUi.Prompt($"Enter new category name ({ConsoleUi.BackHint}): ");
+                    string? newName = ConsoleUi.ReadInput();
 
                     if (string.IsNullOrWhiteSpace(newName) || string.Equals(newName, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                     if (Regex.IsMatch(newName, @"\d"))
                     {
-                        Console.WriteLine("Category name cannot contain digits.");
+                        ConsoleUi.Error("Category name cannot contain digits.");
                         continue;
                     }
 
                     bool updated = false;
 
-                    ExecuteWithErrorHandling(() =>
+                    ConsoleUi.RunOperation(() =>
                     {
                         _categoryService.Update(id, new Category { Name = newName });
                         updated = true;
@@ -163,7 +176,7 @@ namespace ShopApplication.Controllers
 
                     if (updated)
                     {
-                        Console.WriteLine("Category updated.");
+                        ConsoleUi.Success("Category updated.");
                         return;
                     }
                 }
@@ -172,35 +185,32 @@ namespace ShopApplication.Controllers
         public void DeleteCategory()
         {
             bool loop = true;
-            ExecuteWithErrorHandling(() =>
+            ConsoleUi.RunOperation(() =>
             {
                 var categories = _categoryService.GetAll();
 
                 if (categories.Count == 0)
                 {
-                    Console.WriteLine("No categories.");
+                    ConsoleUi.Info("No categories.");
                     loop = false;
                     return;
                 }
-                foreach (var category in categories)
-                {
-                    Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
-                }
+                ConsoleUi.CategoryTable(categories);
             });
             while (loop)
             {
-                Console.Write("Enter category id (type exit for quit): ");
-                string? categoryId = Console.ReadLine()?.Trim();
+                ConsoleUi.Prompt($"Enter category id ({ConsoleUi.BackHint}): ");
+                string? categoryId = ConsoleUi.ReadInput();
 
                 if (categoryId is null || string.Equals(categoryId, "exit", StringComparison.OrdinalIgnoreCase)) return;
                 if (!int.TryParse(categoryId, out int id) || id <= 0)
                 {
-                    Console.WriteLine("Enter correct id number.");
+                    ConsoleUi.Error("Enter correct id number.");
                     continue;
                 }
 
                 bool deleted = false;
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     _categoryService.Delete(id);
                     deleted = true;
@@ -208,36 +218,46 @@ namespace ShopApplication.Controllers
 
                 if (deleted)
                 {
-                    Console.WriteLine("Category deleted.");
+                    ConsoleUi.Success("Category deleted.");
                     return;
                 }
             }
         }
         public void SearchCategoriesByName()
         {
-            while (true)
+            bool loop = true;
+            ConsoleUi.RunOperation(() =>
             {
-                Console.Write("Enter category name (type exit for quit): ");
-                string? categoryName = Console.ReadLine()?.Trim();
+                var categories = _categoryService.GetAll();
+
+                if (categories.Count == 0)
+                {
+                    ConsoleUi.Info("No categories.");
+                    loop = false;
+                    return;
+                }
+                ConsoleUi.CategoryTable(categories);
+            });
+            while (loop)
+            {
+                ConsoleUi.Prompt($"Enter category name ({ConsoleUi.BackHint}): ");
+                string? categoryName = ConsoleUi.ReadInput();
 
                 if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                 bool found = false;
 
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     var categories = _categoryService.SearchByName(categoryName);
 
                     if (categories.Count == 0)
                     {
-                        Console.WriteLine("No categories.");
+                        ConsoleUi.Info("No categories.");
                         return;
                     }
 
-                    foreach (var category in categories)
-                    {
-                        Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
-                    }
+                    ConsoleUi.CategoryTable(categories);
 
                     found = true;
                 });
@@ -247,47 +267,53 @@ namespace ShopApplication.Controllers
         }
         public void SortCategoriesByName()
         {
-            ExecuteWithErrorHandling(() =>
+            ConsoleUi.RunOperation(() =>
             {
                 var categories = _categoryService.SortCategoriesByName();
 
                 if (categories.Count == 0)
                 {
-                    Console.WriteLine("No categories.");
+                    ConsoleUi.Info("No categories.");
                     return;
                 }
-                foreach (var category in categories)
-                {
-                    Console.WriteLine($"{category.Id} - {category.Name} - {category.CreatedDate}");
-                }
+                ConsoleUi.CategoryTable(categories);
             });
         }
         public void FilterProductsByCategoryName()
         {
-            while (true)
+            bool loop = true;
+            ConsoleUi.RunOperation(() =>
             {
-                Console.Write("Enter category name (type exit for quit): ");
-                string? categoryName = Console.ReadLine()?.Trim();
+                var categories = _categoryService.GetAll();
+
+                if (categories.Count == 0)
+                {
+                    ConsoleUi.Info("No categories.");
+                    loop = false;
+                    return;
+                }
+                ConsoleUi.CategoryTable(categories);
+            });
+            while (loop)
+            {
+                ConsoleUi.Prompt($"Enter category name ({ConsoleUi.BackHint}): ");
+                string? categoryName = ConsoleUi.ReadInput();
 
                 if (categoryName is null || string.Equals(categoryName, "exit", StringComparison.OrdinalIgnoreCase)) return;
 
                 bool found = false;
 
-                ExecuteWithErrorHandling(() =>
+                ConsoleUi.RunOperation(() =>
                 {
                     var products = _categoryService.FilterProductsByCategoryName(categoryName);
 
                     if (products.Count == 0)
                     {
-                        Console.WriteLine("No products.");
+                        ConsoleUi.Info("No products.");
                         return;
                     }
 
-                    foreach (var product in products)
-                    {
-                        Console.WriteLine(
-                            $"{product.Id} - {product.Name} - Count: {product.Count} - Price: {product.Price} - CreatedDate: {product.CreatedDate} - CategoryName: {product.Category.Name}");
-                    }
+                    ConsoleUi.ProductTable(products);
 
                     found = true;
                 });

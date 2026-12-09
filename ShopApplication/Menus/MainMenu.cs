@@ -1,5 +1,5 @@
-﻿using Service.Helpers.Enums;
 using ShopApplication.Controllers;
+using ShopApplication.UI;
 
 namespace ShopApplication.Menus;
 
@@ -7,63 +7,27 @@ public static class MainMenu
 {
     public static void Run()
     {
-        var categoryController = new CategoryController();
-        var productController = new ProductController();
+        var categories = new CategoryController();
+        var products = new ProductController();
 
-        Console.WriteLine("Welcome to Shop Application");
-
-        while (true)
+        int exitNumber = ConsoleUi.Interactive ? 0 : 3;
+        var options = new List<MenuOption>
         {
-            GetMenu();
+            new(1, "Categories", () => CategoryMenu.Run(categories)),
+            new(2, "Products", () => ProductMenu.Run(products)),
+            new(exitNumber, "Exit")
+        };
 
-            switch (ReadMenuOption())
-            {
-                case (int)SelectOperations.GoToWithCategories:
-                    CategoryMenu.Run(categoryController);
-                    break;
+        if (ConsoleUi.Interactive)
+            options.Insert(2, new(3, "Settings", MenuScreen.AudioSettings));
 
-                case (int)SelectOperations.GoToWithProducts:
-                    ProductMenu.Run(productController);
-                    break;
+        MenuScreen.Run("Home", "Manage your shop inventory", options, back: exitNumber, pauseAfterAction: false);
 
-                case 3:
-                case null:
-                    return;
-
-                default:
-                    Console.WriteLine("Please choose 1, 2, or 3.");
-                    break;
-            }
-        }
-    }
-
-    private static void GetMenu()
-    {
-        Console.WriteLine("\nMain menu");
-        Console.WriteLine("1. Categories");
-        Console.WriteLine("2. Products");
-        Console.WriteLine("3. Exit");
-    }
-
-    internal static int? ReadMenuOption()
-    {
-        while (true)
+        if (ConsoleUi.Interactive)
         {
-            Console.Write("SELECT OPTION: ");
-            string? input = Console.ReadLine()?.Trim();
-
-            if (input is null ||
-                string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase))
-            {
-                return null;
-            }
-
-            if (int.TryParse(input, out int option))
-            {
-                return option;
-            }
-
-            Console.WriteLine("Please enter correct number.");
+            Console.Clear();
+            ConsoleUi.Heading("Home");
+            ConsoleUi.Info("See you next time.");
         }
     }
 }
